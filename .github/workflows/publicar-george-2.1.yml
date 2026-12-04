@@ -1,0 +1,28 @@
+name: Publicar George Music 2.1
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/publicar-george-2.1.yml"]
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Conferir arquivo
+        run: |
+          set -euo pipefail
+          cat update-21/parte-*.txt | base64 --decode > George-Maluquinho-Music-v2.1-release.apk
+          echo "37d26a6b7e0b190740e17c47be9522f88287bed05902c3187e91fbb3a6b155df  George-Maluquinho-Music-v2.1-release.apk" | sha256sum --check
+      - name: Publicar versao
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if gh release view v2.1.0 >/dev/null 2>&1; then
+            echo 'Versao ja existe, preservada.'
+          else
+            gh release create v2.1.0 George-Maluquinho-Music-v2.1-release.apk --title 'George Maluquinho Music v2.1.0' --notes 'Aplicativo para escutar musica offline. Versao 2.1 com reproducao em segundo plano. Teste suas musicas importadas antes de apagar os arquivos originais.'
+          fi
