@@ -1,4 +1,4 @@
-name: Publish public APK release
+name: Publish APK
 on:
   push:
     branches: [main]
@@ -10,17 +10,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Publish APK and remove temporary payload
+      - name: Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          base64 --decode apk.payload.b64 > George-Maluquinho-Music-debug.apk
-          gh release create v1.0.0 George-Maluquinho-Music-debug.apk \
-            --repo "$GITHUB_REPOSITORY" \
-            --title "George Maluquinho Music v1.0.0" \
-            --notes "APK público para teste; build de depuração."
-          blob_sha=$(gh api "repos/$GITHUB_REPOSITORY/contents/apk.payload.b64?ref=main" --jq .sha)
-          gh api "repos/$GITHUB_REPOSITORY/contents/apk.payload.b64" \
-            -X DELETE -f message='Remove temporary APK payload' \
-            -f sha="$blob_sha" -f branch=main
+          cat payload/part-*.b64 | base64 --decode > George-Maluquinho-Music-debug.apk
+          gh release create v1.0.0 George-Maluquinho-Music-debug.apk --repo $GITHUB_REPOSITORY
