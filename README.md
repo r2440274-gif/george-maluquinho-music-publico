@@ -1,15 +1,9 @@
 # George Maluquinho Music
 
-Aplicativo Android nativo para guardar cópias de músicas escolhidas pelo usuário e ouvi-las offline. O app não apaga os arquivos originais e não usa rede, permissões de armazenamento ou bibliotecas externas.
+A small native Android offline music library. Choose audio files with Android's document picker; the app copies selections into its private `files/songs` storage and plays those private copies without network access. It never removes the originals. Confirm each saved copy plays before deciding whether to delete an original. Android removes app-private copies when the app is uninstalled; this app has no cloud backup.
 
-## APK de teste
+Playback speed and pitch are separate controls (50%–200%) using Android `MediaPlayer` playback parameters; format/device support can vary.
 
-[Baixar George-Maluquinho-Music-debug.apk](https://github.com/r2440274-gif/george-maluquinho-music-publico/releases/download/v1.0.0/George-Maluquinho-Music-debug.apk)
+## Build
 
-Este APK é uma compilação de depuração/teste, não uma versão da Play Store. O Android pode exibir um aviso ao instalar APKs baixados fora da Play Store.
-
-## Compilar
-
-Requer JDK e Android SDK platform 35/build-tools 35.0.0. Execute `./build.sh`. O script gera um APK de depuração assinado para teste.
-
-As cópias importadas ficam no armazenamento privado do app e são removidas ao desinstalá-lo; não há backup em nuvem. Teste cada cópia antes de excluir qualquer original.
+Requires JDK and Android SDK platform 35/build-tools 35.0.0. Run `./build.sh`. The generated APK is a debug/test-signed APK, not a Play Store release. No network, storage permissions, or external libraries are used.
